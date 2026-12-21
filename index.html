@@ -182,11 +182,6 @@ section{padding-block:44px;border-bottom:1px solid var(--line)}
 <section id="certs"><div class="wrap">
   <div class="sh"><h2>Certificates &amp; Awards</h2><p>เกียรติบัตรและใบรับรอง</p></div>
   <div class="certs" id="certlist"></div>
-  <div class="its">
-    <h3>ITS Software Development · คะแนน 925 / 1000</h3>
-    <p>สอบผ่าน 9 ส.ค. 2026 (เกณฑ์ผ่าน 700) · คะแนนแยกตามหมวด</p>
-    <div id="itsbars"></div>
-  </div>
 </div></section>
 
 <style>
@@ -206,8 +201,6 @@ section{padding-block:44px;border-bottom:1px solid var(--line)}
       <h3>วท.บ. วิทยาการและเทคโนโลยีดิจิทัล</h3>
       <p>คณะวิทยาศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ · 2567 – ปัจจุบัน</p>
       <p><b>GPAX 3.24</b> · ภาคล่าสุด <b>3.80</b></p>
-      <div class="row"><div>ปัญญาประดิษฐ์เบื้องต้น<small>Introduction to Artificial Intelligence</small></div><span class="grade">A</span></div>
-      <div class="row"><div>เทคโนโลยีเหมืองข้อมูลและการประยุกต์<small>Data Mining Technologies and Applications</small></div><span class="grade">A</span></div>
     </div>
     <div class="card">
       <h3>งานวิจัย</h3>
@@ -248,8 +241,6 @@ const certs=[
  {img:'cert-its.jpg',t:'ITS Software Development',d:'Certiport / Pearson · 9 ส.ค. 2026 · คะแนน 925/1000'}];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 document.getElementById('certlist').innerHTML=certs.map(c=>`<div class="cert"><button data-src="${c.img}" data-cap="${esc(c.t)}"><img src="${c.img}" alt="${esc(c.t)}"></button><div><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></div>`).join('');
-const its=[['Core Programming Concepts',94],['Software Development Principles',71],['Object-Oriented Programming',93],['Web Applications',100],['Databases',100]];
-document.getElementById('itsbars').innerHTML=its.map(([n,v])=>`<div class="bar"><span>${n}</span><i><s style="width:${v}%"></s></i><b>${v}%</b></div>`).join('');
 const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap');
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;li.src=b.dataset.src;li.alt=b.dataset.cap;lc.textContent=b.dataset.cap;try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()});
